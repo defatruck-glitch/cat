@@ -35,14 +35,26 @@ jobs:
       - name: Install Android SDK
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
-          MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          mkdir -p "$SDK/cmdline-tools/latest"
+          cp -a "$ANDROID_HOME/cmdline-tools/latest/." "$SDK/cmdline-tools/latest/"
+
           mkdir -p "$SDK/tools/bin"
-          ln -sf "$MANAGER" "$SDK/tools/bin/sdkmanager"
+          ln -sf "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"
+          ln -sf "$SDK/cmdline-tools/latest/bin/avdmanager" "$SDK/tools/bin/avdmanager"
+
+          MANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
+
           set +o pipefail
           yes | "$MANAGER" --sdk_root="$SDK" --licenses
           set -o pipefail
+
           "$MANAGER" --sdk_root="$SDK" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
           test -x "$SDK/build-tools/35.0.0/aidl"
+          test -x "$SDK/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDK/cmdline-tools/latest/bin/avdmanager"
+
+          "$SDK/cmdline-tools/latest/bin/avdmanager" list target
 
       - name: Build APK
         run: |
