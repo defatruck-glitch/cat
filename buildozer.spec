@@ -60,7 +60,7 @@ icon.filename = %(source.dir)s/icon.png
 # (list) Supported orientations
 # Valid options are: landscape, portrait, portrait-reverse, landscape-reverse, or all
 # orientation = portrait
-orientation = landscape
+orientation = all
 
 
 # (list) List of services to declare
@@ -260,7 +260,7 @@ android.accept_sdk_license = True
 
 # (str) screenOrientation to set for the main activity.
 # Valid values can be found at https://developer.android.com/guide/topics/manifest/activity-element
-#android.manifest.orientation = fullSensor
+android.manifest.orientation = fullSensor
 
 # (list) Android additional libraries to copy into libs/armeabi
 #android.add_libs_armeabi = libs/android/*.so
